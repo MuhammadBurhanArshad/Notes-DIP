@@ -1,0 +1,13 @@
+# Operating System junk
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# Microsoft Office temporary lock files
+~$*
+
+# MATLAB temporary files
+*.asv
+*.m~
