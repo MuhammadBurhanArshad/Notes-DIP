@@ -4,6 +4,19 @@ A structured collection of Digital Image Processing course lecture notes, labora
 
 ---
 
+## 📖 [Easy Roman Urdu Study Notes](file:///home/muhammad-burhan-arshad/Practice/DIP/Notes-DIP/notes/index.html)
+Comprehensive, easy-to-understand study notes written in **Roman Urdu** featuring interactive Mermaid diagrams, practical MATLAB snippets, and exam tips:
+- [01. Introduction & Applications](file:///home/muhammad-burhan-arshad/Practice/DIP/Notes-DIP/notes/01_Introduction_and_Applications.html)
+- [02. Introduction to MATLAB](file:///home/muhammad-burhan-arshad/Practice/DIP/Notes-DIP/notes/02_Introduction_to_MATLAB.html)
+- [03. Histogram Processing (Equalization & CLAHE)](file:///home/muhammad-burhan-arshad/Practice/DIP/Notes-DIP/notes/03_Histogram_Processing.html)
+- [04. Point Processing (Gamma, Slicing, Defect Detection)](file:///home/muhammad-burhan-arshad/Practice/DIP/Notes-DIP/notes/04_Point_Processing.html)
+- [05. Spatial Filtering — Smoothing (Mean, Gaussian, Median)](file:///home/muhammad-burhan-arshad/Practice/DIP/Notes-DIP/notes/05_Spatial_Filtering_Smoothing.html)
+- [06. Spatial Filtering — Sharpening (Laplacian, Unsharp Masking)](file:///home/muhammad-burhan-arshad/Practice/DIP/Notes-DIP/notes/06_Spatial_Filtering_Sharpening.html)
+- [07. Image Segmentation & Thresholding (Otsu & Adaptive)](file:///home/muhammad-burhan-arshad/Practice/DIP/Notes-DIP/notes/07_Image_Segmentation_Thresholding.html)
+- [08. Edge Detection (Sobel, Prewitt, LoG, Canny)](file:///home/muhammad-burhan-arshad/Practice/DIP/Notes-DIP/notes/08_Edge_Detection.html)
+
+---
+
 ## Directory Structure
 
 ### [01_Lectures](file:///home/muhammad-burhan-arshad/Practice/DIP/Notes-DIP/01_Lectures)
@@ -48,3 +61,4 @@ Core digital image processing reference literature:
 
 ### [04_Test_Images_and_Code](file:///home/muhammad-burhan-arshad/Practice/DIP/Notes-DIP/04_Test_Images_and_Code)
 Standard benchmark test images (`cameraman.jpg`, `lenaTest3.jpg`, `peppers.png`, `coins1.png`, `rice.png`, `blobs.png`, etc.) along with standalone MATLAB utilities (`otsuu.m`, `meanthreshold.m`, `bitpln_slcing.m`, `imgview.m`).
+

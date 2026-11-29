@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Point Processing — DIP Roman Urdu Notes</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --sidebar-w: 280px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+}
+.sidebar-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 4px 8px;
+}
+.sidebar-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 18px 8px;
+}
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.nav-list a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-list a:hover {
+  background: var(--bg);
+  color: var(--accent);
+}
+.nav-list a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  padding: 40px 32px 64px;
+  max-width: calc(920px + var(--sidebar-w));
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 36px 42px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+h1, h2, h3, h4 {
+  color: #0f172a;
+  line-height: 1.3;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+}
+h1 { margin-top: 0; font-size: 1.9rem; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+h2 { font-size: 1.4rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+h3 { font-size: 1.15rem; }
+a { color: var(--accent); }
+blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  color: #1e3a8a;
+}
+blockquote p { margin: 0; }
+.callout {
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-left: 4px solid #3b82f6;
+  background: #eff6ff;
+  border-radius: 0 8px 8px 0;
+}
+.callout-title { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; color: #1d4ed8; }
+.callout-tip { border-color: #10b981; background: #ecfdf5; }
+.callout-tip .callout-title { color: #047857; }
+.callout-important { border-color: #8b5cf6; background: #f5f3ff; }
+.callout-important .callout-title { color: #6d28d9; }
+.callout-warning { border-color: #f59e0b; background: #fffbeb; }
+.callout-warning .callout-title { color: #b45309; }
+.callout-caution { border-color: #ef4444; background: #fef2f2; }
+.callout-caution .callout-title { color: #b91c1c; }
+.callout p:last-child { margin-bottom: 0; }
+code {
+  background: #f1f5f9;
+  color: #be185d;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.codehilite {
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin: 16px 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.codehilite pre { margin: 0; }
+.codehilite code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 0.94rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  text-align: left;
+}
+th {
+  background: #f1f5f9;
+  font-weight: 600;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.mermaid {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 18px 0;
+  text-align: center;
+  overflow-x: auto;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+.pager a {
+  display: inline-block;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+.pager a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+@media (max-width: 860px) {
+  body { flex-direction: column; }
+  .sidebar { position: static; width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+  .main { margin-left: 0; padding: 20px 14px 40px; max-width: 100%; }
+  .card { padding: 22px 18px; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #6e7681 }
+.codehilite { background: #0d1117; color: #E6EDF3 }
+.codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+.codehilite .err { color: #F85149 } /* Error */
+.codehilite .esc { color: #E6EDF3 } /* Escape */
+.codehilite .g { color: #E6EDF3 } /* Generic */
+.codehilite .k { color: #FF7B72 } /* Keyword */
+.codehilite .l { color: #A5D6FF } /* Literal */
+.codehilite .n { color: #E6EDF3 } /* Name */
+.codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+.codehilite .x { color: #E6EDF3 } /* Other */
+.codehilite .p { color: #E6EDF3 } /* Punctuation */
+.codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FFA198 } /* Generic.Error */
+.codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.codehilite .go { color: #8B949E } /* Generic.Output */
+.codehilite .gp { color: #8B949E } /* Generic.Prompt */
+.codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+.codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+.codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+.codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+.codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+.codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+.codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+.codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+.codehilite .ld { color: #79C0FF } /* Literal.Date */
+.codehilite .m { color: #A5D6FF } /* Literal.Number */
+.codehilite .s { color: #A5D6FF } /* Literal.String */
+.codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+.codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+.codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.codehilite .ni { color: #FFA657 } /* Name.Entity */
+.codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+.codehilite .nx { color: #E6EDF3 } /* Name.Other */
+.codehilite .py { color: #79C0FF } /* Name.Property */
+.codehilite .nt { color: #7EE787 } /* Name.Tag */
+.codehilite .nv { color: #79C0FF } /* Name.Variable */
+.codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.codehilite .w { color: #6E7681 } /* Text.Whitespace */
+.codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+.codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+.codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+.codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+.codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+.codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+.codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+.codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+.codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+.codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+.codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+.codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+.codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+.codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+.codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">DIP Study Notes</div>
+    <div class="sidebar-sub">Roman Urdu (Lectures 01–08)</div>
+    <ul class="nav-list">
+      <li><a href="index.html">Overview &amp; Roadmap</a></li><li><a href="01_Introduction_and_Applications.html">01. Introduction &amp; Applications</a></li><li><a href="02_Introduction_to_MATLAB.html">02. Introduction to MATLAB</a></li><li><a href="03_Histogram_Processing.html">03. Histogram Processing</a></li><li><a href="04_Point_Processing.html" class="active">04. Point Processing</a></li><li><a href="05_Spatial_Filtering_Smoothing.html">05. Spatial Filtering (Smoothing)</a></li><li><a href="06_Spatial_Filtering_Sharpening.html">06. Spatial Filtering (Sharpening)</a></li><li><a href="07_Image_Segmentation_Thresholding.html">07. Image Segmentation &amp; Thresholding</a></li><li><a href="08_Edge_Detection.html">08. Edge Detection</a></li>
+    </ul>
+  </aside>
+  <main class="main">
+    <article class="card">
+      <h1>🔍 Lecture 04: Image Enhancement (Point Processing)</h1>
+<blockquote>
+<p><strong>Asan Roman Urdu Notes</strong><br />
+Reference: <code>01_Lectures/Lecture 04 - Image Enhancement Point Processing/Lecture 4 Ima Enhance Pt Processing.ppt</code> aur lab scripts (<code>Brightness_Contrast.m</code>, <code>Image_Subtraction.m</code>, <code>Defect_Detection.m</code>).</p>
+</blockquote>
+<hr />
+<h2>📌 1. Point Processing Kya Hoti Hai?</h2>
+<p>Point operation mein naya pixel value $s$ sirf aur sirf usi coordinate ke puranay pixel $r$ par depend karta hai:
+$$s = T(r)$$
+Yani kisi parosi (neighborhood) pixel ki madad nahi li jaati.</p>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+    InPixel[&quot;Input Pixel r at (x, y)&quot;] --&gt; Transform[&quot;Transformation Function T(r)&quot;] --&gt; OutPixel[&quot;Output Pixel s at (x, y)&quot;]
+</div>
+</code></pre>
+<hr />
+<h2>🛠️ 2. Mashhoor Point Processing Techniques</h2>
+<h3>A. Image Negative (Invert Karna)</h3>
+<p>Digital X-rays aur medical imaging mein choti details dekhne ke liye use hota hai:
+$$s = (L - 1) - r$$</p>
+<ul>
+<li>MATLAB: <code>negImg = 255 - img;</code> ya <code>imcomplement(img);</code></li>
+</ul>
+<h3>B. Power-Law (Gamma) Transformation ($\gamma$)</h3>
+<p>CRT monitors aur display screens ke non-linear response ko theek karne ke liye:
+$$s = c \cdot r^\gamma$$</p>
+<ul>
+<li><strong>$\gamma &lt; 1$ (Fractional Gamma)</strong>: Tasveer ko bright (roshan) karta hai, dark details nazar aane lagti hain.</li>
+<li><strong>$\gamma &gt; 1$ (High Gamma)</strong>: Tasveer ko dark karta hai, over-exposed / washed-out images ka contrast theek karta hai.</li>
+<li>MATLAB: <code>gammaImg = img .^ 1.5;</code></li>
+</ul>
+<h3>C. Log Transformation</h3>
+<p>Bohot barhi dynamic range ko compress karne ke liye (maslan Fourier Transform ke spectrum ko dekhne ke liye):
+$$s = c \cdot \log(1 + r)$$</p>
+<h3>D. Gray-Level Slicing</h3>
+<p>Kisi khaas intensity range ko highlight karna (maslan X-ray mein bone fractures ya kidney stones ko alag chamkana):</p>
+<ul>
+<li><strong>Approach 1 (Background Hatana)</strong>: Specified range ko bright kardo, baqi sab zero (black).</li>
+<li><strong>Approach 2 (Background Rakhna)</strong>: Specified range ko bright kardo, baqi pixels ko waise hi rehne do.</li>
+</ul>
+<h3>E. Bit-Plane Slicing (8-Bit Pixels)</h3>
+<p>Har 8-bit pixel असल mein 8 binary bits se banta hai:</p>
+<ul>
+<li><strong>Bit-plane 1 (LSB - Least Significant Bit)</strong>: Is mein sirf random visual noise hoti hai (isay watermarking ya steganography mein chupanay ke liye use karte hain).</li>
+<li><strong>Bit-planes 7 aur 8 (MSB - Most Significant Bits)</strong>: Image ka 70% se ziada structure aur visual data sirf in do bits mein hota hai.</li>
+</ul>
+<hr />
+<h2>🔬 3. Image Subtraction &amp; Automated Defect Inspection</h2>
+<p>Jab do images ko aapas mein subtract (minus) kiya jaye:
+$$\text{diff}(x, y) = |f_{\text{live}}(x, y) - f_{\text{mask}}(x, y)|$$</p>
+<ul>
+<li>Jahan koi tabdeeli nahi hogi wahan value <code>0</code> (Black) aayegi.</li>
+<li>Jahan koi cheez move hui ya kharab (defective) hui, wahan bright spot ban jayega!</li>
+</ul>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+    A[&quot;Golden Standard PCB (origImg)&quot;] --- Minus[&quot;-&quot;]
+    B[&quot;Fabricated PCB with Defect (defectImg)&quot;] --&gt; Diff[&quot;Difference Image: |origImg - defectImg|&quot;]
+    Diff --&gt; Align[&quot;Shift Alignment (Registration)&quot;]
+    Align --&gt; Thresh[&quot;Thresholding -&gt; Defect Highlighted!&quot;]
+</div>
+</code></pre>
+<h3>Industrial Application (PCB Defect Detection):</h3>
+<p>Agar machine mein PCB thora sa hil (translate) jaye, to pehle alignment (registration) ki jaati hai:</p>
+<pre><code class="language-matlab"><div class="codehilite"><pre><span></span><span class="n">diffImg</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">origImg</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">registImg</span><span class="p">);</span>
+<span class="n">bwDefects</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">diffImg</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.15</span><span class="p">;</span><span class="w"> </span><span class="c">% Defect mask</span>
+</pre></div>
+</code></pre>
+<p>Lab script: <code>3. Defect Detection/Defect_Detection.m</code>.</p>
+
+    </article>
+    <nav class="pager">
+      <a href="03_Histogram_Processing.html">&larr; 03. Histogram Processing</a>
+      <a href="05_Spatial_Filtering_Smoothing.html">05. Spatial Filtering (Smoothing) &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>

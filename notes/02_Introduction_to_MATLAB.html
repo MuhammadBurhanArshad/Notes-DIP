@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Introduction to MATLAB — DIP Roman Urdu Notes</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --sidebar-w: 280px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+}
+.sidebar-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 4px 8px;
+}
+.sidebar-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 18px 8px;
+}
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.nav-list a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-list a:hover {
+  background: var(--bg);
+  color: var(--accent);
+}
+.nav-list a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  padding: 40px 32px 64px;
+  max-width: calc(920px + var(--sidebar-w));
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 36px 42px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+h1, h2, h3, h4 {
+  color: #0f172a;
+  line-height: 1.3;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+}
+h1 { margin-top: 0; font-size: 1.9rem; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+h2 { font-size: 1.4rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+h3 { font-size: 1.15rem; }
+a { color: var(--accent); }
+blockquote {
+  margin: 16px 0;
+  padding: 12px 18px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  color: #1e3a8a;
+}
+blockquote p { margin: 0; }
+.callout {
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-left: 4px solid #3b82f6;
+  background: #eff6ff;
+  border-radius: 0 8px 8px 0;
+}
+.callout-title { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; color: #1d4ed8; }
+.callout-tip { border-color: #10b981; background: #ecfdf5; }
+.callout-tip .callout-title { color: #047857; }
+.callout-important { border-color: #8b5cf6; background: #f5f3ff; }
+.callout-important .callout-title { color: #6d28d9; }
+.callout-warning { border-color: #f59e0b; background: #fffbeb; }
+.callout-warning .callout-title { color: #b45309; }
+.callout-caution { border-color: #ef4444; background: #fef2f2; }
+.callout-caution .callout-title { color: #b91c1c; }
+.callout p:last-child { margin-bottom: 0; }
+code {
+  background: #f1f5f9;
+  color: #be185d;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.codehilite {
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin: 16px 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.codehilite pre { margin: 0; }
+.codehilite code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 0.94rem;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  text-align: left;
+}
+th {
+  background: #f1f5f9;
+  font-weight: 600;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.mermaid {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 18px 0;
+  text-align: center;
+  overflow-x: auto;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+.pager a {
+  display: inline-block;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+.pager a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+@media (max-width: 860px) {
+  body { flex-direction: column; }
+  .sidebar { position: static; width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+  .main { margin-left: 0; padding: 20px 14px 40px; max-width: 100%; }
+  .card { padding: 22px 18px; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #6e7681 }
+.codehilite { background: #0d1117; color: #E6EDF3 }
+.codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+.codehilite .err { color: #F85149 } /* Error */
+.codehilite .esc { color: #E6EDF3 } /* Escape */
+.codehilite .g { color: #E6EDF3 } /* Generic */
+.codehilite .k { color: #FF7B72 } /* Keyword */
+.codehilite .l { color: #A5D6FF } /* Literal */
+.codehilite .n { color: #E6EDF3 } /* Name */
+.codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+.codehilite .x { color: #E6EDF3 } /* Other */
+.codehilite .p { color: #E6EDF3 } /* Punctuation */
+.codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #FFA198 } /* Generic.Error */
+.codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.codehilite .go { color: #8B949E } /* Generic.Output */
+.codehilite .gp { color: #8B949E } /* Generic.Prompt */
+.codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+.codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+.codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+.codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+.codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+.codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+.codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+.codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+.codehilite .ld { color: #79C0FF } /* Literal.Date */
+.codehilite .m { color: #A5D6FF } /* Literal.Number */
+.codehilite .s { color: #A5D6FF } /* Literal.String */
+.codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+.codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+.codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.codehilite .ni { color: #FFA657 } /* Name.Entity */
+.codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+.codehilite .nx { color: #E6EDF3 } /* Name.Other */
+.codehilite .py { color: #79C0FF } /* Name.Property */
+.codehilite .nt { color: #7EE787 } /* Name.Tag */
+.codehilite .nv { color: #79C0FF } /* Name.Variable */
+.codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.codehilite .w { color: #6E7681 } /* Text.Whitespace */
+.codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+.codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+.codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+.codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+.codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+.codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+.codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+.codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+.codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+.codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+.codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+.codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+.codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+.codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+.codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">DIP Study Notes</div>
+    <div class="sidebar-sub">Roman Urdu (Lectures 01–08)</div>
+    <ul class="nav-list">
+      <li><a href="index.html">Overview &amp; Roadmap</a></li><li><a href="01_Introduction_and_Applications.html">01. Introduction &amp; Applications</a></li><li><a href="02_Introduction_to_MATLAB.html" class="active">02. Introduction to MATLAB</a></li><li><a href="03_Histogram_Processing.html">03. Histogram Processing</a></li><li><a href="04_Point_Processing.html">04. Point Processing</a></li><li><a href="05_Spatial_Filtering_Smoothing.html">05. Spatial Filtering (Smoothing)</a></li><li><a href="06_Spatial_Filtering_Sharpening.html">06. Spatial Filtering (Sharpening)</a></li><li><a href="07_Image_Segmentation_Thresholding.html">07. Image Segmentation &amp; Thresholding</a></li><li><a href="08_Edge_Detection.html">08. Edge Detection</a></li>
+    </ul>
+  </aside>
+  <main class="main">
+    <article class="card">
+      <h1>💻 Lecture 02: Introduction to MATLAB for DIP</h1>
+<blockquote>
+<p><strong>Asan Roman Urdu Notes</strong><br />
+Reference: <code>01_Lectures/Lecture 02 - Introduction to Matlab Programming/Lecture 2 Introduction to Matlab Programming.ppt</code></p>
+</blockquote>
+<hr />
+<h2>📌 1. MATLAB Kya Hai?</h2>
+<p><strong>MATLAB = Matrix Laboratory</strong><br />
+Digital image computer ke andar asal mein ek <strong>Matrix (2D Grid of Numbers)</strong> hoti hai. Chunke MATLAB matrix operations ke liye dunya ka fastest aur sab se convenient tool hai, is liye Image Processing mein iska sab se zyada istemal hota hai.</p>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+    Img[&quot;Real World Image&quot;] --&gt; Mat[&quot;MATLAB Matrix of Numbers&quot;]
+    Mat --&gt; Op[&quot;Fast Matrix Multiplication &amp; Linear Algebra&quot;]
+</div>
+</code></pre>
+<hr />
+<h2>🖥️ 2. MATLAB Environment ke Important Parts</h2>
+<ul>
+<li><strong>Command Window</strong>: Jahan aap commands type karke foran execute karte hain.</li>
+<li><strong>Workspace</strong>: Jahan memory mein mojood saray variables, unke data types, aur sizes nazar aate hain.</li>
+<li><strong>Command History</strong>: Jo pehle commands run ki thin unka record.</li>
+<li><strong>Current Folder</strong>: Current working directory jahan se images read aur write hoti hain.</li>
+<li><strong>Editor</strong>: Jahan <code>.m</code> scripts aur custom functions likhe jate hain.</li>
+</ul>
+<hr />
+<h2>🖼️ 3. MATLAB Mein Images Ki Representation</h2>
+<h3>A. Grayscale Image (Monochrome)</h3>
+<ul>
+<li>Grayscale image ek <strong>2D Matrix</strong> hoti hai: Size = <code>[Rows, Columns]</code></li>
+<li>Har pixel ki value intensity show karti hai:
+<ul>
+<li><code>0</code> = Bilkul Kaala (Black)</li>
+<li><code>255</code> = Bilkul Safaid (White)</li>
+<li>Darmiyan ki values = Mukhtalif shades of Gray.</li>
+</ul>
+</li>
+</ul>
+<h3>B. Truecolor RGB Image</h3>
+<ul>
+<li>RGB image ek <strong>3D Matrix</strong> hoti hai: Size = <code>[Rows, Columns, 3]</code>
+<ul>
+<li>Page 1: <strong>Red channel</strong> <code>img(:, :, 1)</code></li>
+<li>Page 2: <strong>Green channel</strong> <code>img(:, :, 2)</code></li>
+<li>Page 3: <strong>Blue channel</strong> <code>img(:, :, 3)</code></li>
+</ul>
+</li>
+</ul>
+<h3>C. Binary Image (Logic Map)</h3>
+<ul>
+<li>Sirf <code>0</code> (Black/Background) ya <code>1</code> (White/Object). Logical data type.</li>
+</ul>
+<hr />
+<h2>⚡ 4. Core MATLAB Functions Jo Har DIP Lab Mein Chahiyein</h2>
+<pre><code class="language-matlab"><div class="codehilite"><pre><span></span><span class="c">% 1. Image Read Karna</span>
+<span class="n">I</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">imread</span><span class="p">(</span><span class="s">&#39;cameraman.jpg&#39;</span><span class="p">);</span><span class="w"> </span>
+
+<span class="c">% 2. Image Ki Dimension aur Data Type Dekhna</span>
+<span class="p">[</span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span><span class="p">,</span><span class="w"> </span><span class="n">channels</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">size</span><span class="p">(</span><span class="n">I</span><span class="p">);</span>
+<span class="n">whos</span><span class="w"> </span><span class="s">I</span><span class="p">;</span><span class="w">   </span><span class="c">% details print karega (uint8, double, etc.)</span>
+
+<span class="c">% 3. Image Display Karna</span>
+<span class="nb">figure</span><span class="p">;</span>
+<span class="nb">imshow</span><span class="p">(</span><span class="n">I</span><span class="p">);</span>
+<span class="nb">title</span><span class="p">(</span><span class="s">&#39;Original Cameraman Image&#39;</span><span class="p">);</span>
+
+<span class="c">% 4. Grayscale Conversion (Agar RGB ho)</span>
+<span class="n">grayImg</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">rgb2gray</span><span class="p">(</span><span class="n">rgbImg</span><span class="p">);</span>
+
+<span class="c">% 5. Image Save Karna (Write)</span>
+<span class="nb">imwrite</span><span class="p">(</span><span class="n">grayImg</span><span class="p">,</span><span class="w"> </span><span class="s">&#39;output_gray.png&#39;</span><span class="p">);</span>
+
+<span class="c">% 6. Subplot (Ek window mein multiple pictures lagana)</span>
+<span class="nb">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="nb">imshow</span><span class="p">(</span><span class="n">I</span><span class="p">);</span><span class="w"> </span><span class="nb">title</span><span class="p">(</span><span class="s">&#39;Original&#39;</span><span class="p">);</span>
+<span class="nb">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="nb">imshow</span><span class="p">(</span><span class="n">grayImg</span><span class="p">);</span><span class="w"> </span><span class="nb">title</span><span class="p">(</span><span class="s">&#39;Gray&#39;</span><span class="p">);</span>
+</pre></div>
+</code></pre>
+<hr />
+<h2>⚠️ 5. Most Critical Exam/Lab Concept: Data Types</h2>
+<ol>
+<li><strong><code>uint8</code> (Unsigned 8-bit Integer)</strong>:
+<ul>
+<li>Range: <code>0 se 255</code>.</li>
+<li>Normal images camera se isi format mein aati hain.</li>
+<li><strong>Problem</strong>: Is mein negative values nahi aa sakteen (agar negative result aya to woh <code>0</code> ban jata hai, jo ke wrong answer dega).</li>
+</ul>
+</li>
+<li><strong><code>double</code> (Double Precision Floating Point)</strong>:
+<ul>
+<li>Scientific calculations, derivatives, filters, aur Fourier transforms ke liye zaroori hai.</li>
+<li><code>im2double(I)</code>: <code>uint8</code> (<code>0..255</code>) ko scale karke <code>[0.0, 1.0]</code> floating range mein convert karta hai.</li>
+<li><code>double(I)</code>: Values ko <code>0.0..255.0</code> rakhta hai lekin calculation double precision mein hoti hai.</li>
+</ul>
+</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Tip</div><p><strong>Golden Rule</strong>: Jab bhi subtraction (<code>I1 - I2</code>) ya spatial filtering/derivative calculate karna ho, pehle image ko <code>im2double()</code> ya <code>double()</code> bana lo!</p>
+</div>
+<hr />
+<h2>🎯 Important Indexing Tricks</h2>
+<ul>
+<li>MATLAB 1-based indexing use karta hai (pehla element <code>(1, 1)</code> hota hai, 0 nahi).</li>
+<li>Center crop karna: <code>crop = I(50:200, 100:300);</code></li>
+<li>Invert (Negative) grayscale image: <code>inverted = 255 - I;</code> (for uint8) ya <code>1 - Id;</code> (for double).</li>
+</ul>
+
+    </article>
+    <nav class="pager">
+      <a href="01_Introduction_and_Applications.html">&larr; 01. Introduction &amp; Applications</a>
+      <a href="03_Histogram_Processing.html">03. Histogram Processing &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>
